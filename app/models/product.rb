@@ -8,8 +8,8 @@ class Product < ApplicationRecord
   validates :stock, presence: true, numericality: { greater_than_or_equal_to: 0 }
   validates :description, presence: true
 
-  scope :in_stock, -> { where('stock > 0') }
-  scope :by_name, ->(name) { where('name ILIKE ?', "%#{name}%") }
+  scope :in_stock, -> { where("stock > 0") }
+  scope :by_name, ->(name) { where("name ILIKE ?", "%#{name}%") }
   scope :by_category, ->(category) { category.present? ? where(category: category) : all }
 
   def available?

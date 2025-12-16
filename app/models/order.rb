@@ -6,17 +6,17 @@ class Order < ApplicationRecord
   validates :total, presence: true, numericality: { greater_than: 0 }
   validates :status, presence: true, inclusion: { in: %w[pending paid shipped delivered cancelled] }
 
-  scope :pending, -> { where(status: 'pending') }
-  scope :paid, -> { where(status: 'paid') }
-  scope :shipped, -> { where(status: 'shipped') }
-  scope :delivered, -> { where(status: 'delivered') }
-  scope :cancelled, -> { where(status: 'cancelled') }
+  scope :pending, -> { where(status: "pending") }
+  scope :paid, -> { where(status: "paid") }
+  scope :shipped, -> { where(status: "shipped") }
+  scope :delivered, -> { where(status: "delivered") }
+  scope :cancelled, -> { where(status: "cancelled") }
 
   def self.create_from_cart(cart)
     order = create!(
       user: cart.user,
       total: cart.total_price,
-      status: 'pending'
+      status: "pending"
     )
 
     cart.cart_items.each do |cart_item|

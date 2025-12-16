@@ -2,7 +2,7 @@ class Api::V1::CartItemsController < Api::V1::BaseController
   def index
     @cart = current_user.cart
     @cart_items = @cart.cart_items.includes(:product)
-    
+
     render_json_response({
       cart_items: @cart_items.map { |item| cart_item_json(item) },
       total_price: @cart.total_price,
@@ -18,18 +18,18 @@ class Api::V1::CartItemsController < Api::V1::BaseController
     if @product.available? && quantity <= @product.stock
       @cart.add_product(@product, quantity)
       render_json_response({
-        message: 'Product added to cart successfully',
+        message: "Product added to cart successfully",
         cart_item: cart_item_json(@cart.cart_items.find_by(product: @product))
       })
     else
-      render_error_response('Product is not available or insufficient stock')
+      render_error_response("Product is not available or insufficient stock")
     end
   end
 
   def destroy
     @cart_item = current_user.cart.cart_items.find(params[:id])
     @cart_item.destroy
-    render_json_response({ message: 'Product removed from cart successfully' })
+    render_json_response({ message: "Product removed from cart successfully" })
   end
 
   private
@@ -48,5 +48,3 @@ class Api::V1::CartItemsController < Api::V1::BaseController
     }
   end
 end
-
-

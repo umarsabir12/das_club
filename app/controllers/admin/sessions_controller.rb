@@ -1,6 +1,6 @@
 class Admin::SessionsController < Devise::SessionsController
-  layout 'admin_login'
-  
+  layout "admin_login"
+
   def new
     super
   end

@@ -8,4 +8,3 @@ class ProfilesController < ApplicationController
                    .order(created_at: :desc)
   end
 end
-
