@@ -4,7 +4,7 @@ class Api::V1::ProductsController < Api::V1::BaseController
     @products = Product.in_stock
     @products = @products.by_name(params[:search]) if params[:search].present?
     @products = @products.page(params[:page]).per(params[:per_page] || 12)
-    
+
     render_json_response({
       products: @products.map { |product| product_json(product) },
       pagination: {

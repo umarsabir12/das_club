@@ -1,5 +1,5 @@
 class Admin::OrdersController < Admin::BaseController
-  before_action :set_order, only: [:show, :edit, :update, :destroy]
+  before_action :set_order, only: [ :show, :edit, :update, :destroy ]
 
   def index
     @orders = Order.includes(:user, :order_items).order(created_at: :desc)
@@ -18,7 +18,7 @@ class Admin::OrdersController < Admin::BaseController
   def create
     @order = Order.new(order_params)
     if @order.save
-      redirect_to admin_order_path(@order), notice: 'Order was successfully created.'
+      redirect_to admin_order_path(@order), notice: "Order was successfully created."
     else
       @users = User.all
       render :new
@@ -31,7 +31,7 @@ class Admin::OrdersController < Admin::BaseController
 
   def update
     if @order.update(order_params)
-      redirect_to admin_order_path(@order), notice: 'Order was successfully updated.'
+      redirect_to admin_order_path(@order), notice: "Order was successfully updated."
     else
       render :show
     end
@@ -39,7 +39,7 @@ class Admin::OrdersController < Admin::BaseController
 
   def destroy
     @order.destroy
-    redirect_to admin_orders_path, notice: 'Order was successfully deleted.'
+    redirect_to admin_orders_path, notice: "Order was successfully deleted."
   end
 
   private

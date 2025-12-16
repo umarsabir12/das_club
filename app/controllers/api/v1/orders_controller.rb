@@ -1,7 +1,7 @@
 class Api::V1::OrdersController < Api::V1::BaseController
   def index
     @orders = current_user.orders.includes(:order_items, :products)
-    
+
     render_json_response({
       orders: @orders.map { |order| order_json(order) }
     })
@@ -9,22 +9,22 @@ class Api::V1::OrdersController < Api::V1::BaseController
 
   def create
     @cart = current_user.cart
-    
+
     if @cart.cart_items.empty?
-      render_error_response('Your cart is empty!')
+      render_error_response("Your cart is empty!")
       return
     end
 
     @order = Order.create_from_cart(@cart)
-    
+
     if @order.persisted?
       @cart.clear
       render_json_response({
-        message: 'Order created successfully',
+        message: "Order created successfully",
         order: order_json(@order)
       })
     else
-      render_error_response('Failed to create order. Please try again.')
+      render_error_response("Failed to create order. Please try again.")
     end
   end
 
@@ -60,5 +60,3 @@ class Api::V1::OrdersController < Api::V1::BaseController
     }
   end
 end
-
-

@@ -47,6 +47,9 @@ section {
   --color-surface-2: 36 39% 94%;
   --color-border: 0 0% 90%;
   --color-muted: 0 0% 40%;
+  /* Fonts */
+  --font-serif: 'Playfair Display', serif;
+  --font-sans: 'Outfit', sans-serif;
 }
 
 /* Dark mode overrides */
@@ -66,6 +69,11 @@ section {
 body {
   background-color: hsl(var(--color-bg));
   color: hsl(var(--color-fg));
+  font-family: var(--font-sans);  /* Default to sans-serif */
+}
+
+h1, h2, h3, h4, .font-serif {
+  font-family: var(--font-serif);
 }
 
 /* Links */
@@ -476,13 +484,48 @@ a:hover { color: hsl(var(--color-accent-hover)); }
 }
 
 .kenburns-left {
-  animation: kenburns-left 6s ease-out forwards;
+  animation: kenburns-left 20s ease-out forwards infinite alternate;
   will-change: transform;
 }
 
 .kenburns-right {
-  animation: kenburns-right 6s ease-out forwards;
+  animation: kenburns-right 20s ease-out forwards infinite alternate;
   will-change: transform;
+}
+
+/* Marquee Animation */
+@keyframes marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee 30s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+/* Glassmorphism Utility */
+.glass {
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+/* Scroll Down Indicator */
+@keyframes scroll-down {
+  0% { transform: translateY(0); opacity: 1; }
+  50% { transform: translateY(10px); opacity: 0.5; }
+  100% { transform: translateY(0); opacity: 1; }
+}
+
+.animate-scroll-down {
+  animation: scroll-down 2s ease-in-out infinite;
 }
 
 /* Hero content reveal animations */

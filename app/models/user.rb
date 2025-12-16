@@ -10,7 +10,7 @@ class User < ApplicationRecord
 
   after_create :create_cart
 
-  scope :by_name, ->(name) { where('email ILIKE ?', "%#{name}%") }
+  scope :by_name, ->(name) { where("email ILIKE ?", "%#{name}%") }
 
   private
 

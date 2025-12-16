@@ -28,7 +28,7 @@ class HomeController < ApplicationController
   def build_category_showcases
     collections = Product.in_stock
                          .includes(image_attachment: :blob)
-                         .where.not(category: [nil, ""])
+                         .where.not(category: [ nil, "" ])
                          .order(updated_at: :desc)
 
     accent_palette = %w[
@@ -40,7 +40,7 @@ class HomeController < ApplicationController
 
     collections.group_by(&:category).map.with_index do |(category_name, products), index|
       hero_product = products.find { |p| p.image.attached? } || products.first
-      supporting_products = (products - [hero_product]).first(3)
+      supporting_products = (products - [ hero_product ]).first(3)
 
       {
         name: category_name,
